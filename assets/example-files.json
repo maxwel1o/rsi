@@ -1,0 +1,161 @@
+{
+  "files": {
+    "lraspp_mobilenet_v3_large-d234d4ea.pth": {
+      "bytes": 13097061,
+      "sha256": "d234d4eae9d55d5f76de18b77cf0dc62c66fe5c5482758209d00f950c92bb280"
+    },
+    "ssdlite320_mobilenet_v3_large_coco-a79551df.pth": {
+      "bytes": 14069355,
+      "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2"
+    },
+    "yolop/LICENSE": {
+      "bytes": 1082,
+      "sha256": "97acb244135bb2ed8ca578990bc91b670d61d0c5c37fc67b17bdc252d865cd9d"
+    },
+    "yolop/README.md": {
+      "bytes": 14785,
+      "sha256": "d2edd3bea82910265d031d0e6f74b646da4382bfd6dc2b315b53df0696c96d59"
+    },
+    "yolop/inference/images/0ace96c3-48481887.jpg": {
+      "bytes": 67278,
+      "sha256": "b180c8fef16ea1ae4210992b8f61aa86a879d549cc78bdba1e14e50844c06794"
+    },
+    "yolop/inference/images/3c0e7240-96e390d2.jpg": {
+      "bytes": 37163,
+      "sha256": "4c10eb1905bf94fcec45a35c3170ea46dc31c5f7c8e487c45bc95021366d6616"
+    },
+    "yolop/inference/images/7dd9ef45-f197db95.jpg": {
+      "bytes": 83781,
+      "sha256": "d9e778870f2f29e29f700b81597ba27125cd67a8d5e01d4b404c75968c23bfc8"
+    },
+    "yolop/inference/images/8e1c1ab0-a8b92173.jpg": {
+      "bytes": 78991,
+      "sha256": "79388f76e6703c26e8bdb9a0bec444820824ab040d0f4e36d00fba35b920b785"
+    },
+    "yolop/inference/images/9aa94005-ff1d4c9a.jpg": {
+      "bytes": 43835,
+      "sha256": "925f3820381676c6dc6272a826b98dc93d42ae59e9191ce1836d4779b8d1b1eb"
+    },
+    "yolop/inference/images/adb4871d-4d063244.jpg": {
+      "bytes": 85524,
+      "sha256": "d63c4474ec9775d4e6384f11cb93b0483a5ce35c5090a30f03b572db0975b971"
+    },
+    "yolop/lib/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "yolop/lib/config/__init__.py": {
+      "bytes": 65,
+      "sha256": "74d82c7c5d589994d7e0fa3727b61fe49571901ff9530a030658bd92677802d9"
+    },
+    "yolop/lib/config/default.py": {
+      "bytes": 4720,
+      "sha256": "2e3ade874f3dbd87fa552ad21255ed4b8f8324f72c8530f836cef0187b6d4e41"
+    },
+    "yolop/lib/core/__init__.py": {
+      "bytes": 34,
+      "sha256": "417e59e9fe2b6dbd4d78e099f2b7b48079e997519f1372cb31628e4eacce4e3c"
+    },
+    "yolop/lib/core/activations.py": {
+      "bytes": 2212,
+      "sha256": "ce7e0ecab23bec6ce1c01f62c00985d464a13831c0bbb4beaa88d9a71603cbd8"
+    },
+    "yolop/lib/core/evaluate.py": {
+      "bytes": 11134,
+      "sha256": "8984288affaf164738086408b4062012b9c22d5f42e1dc3de190c5175ae4ab72"
+    },
+    "yolop/lib/core/function.py": {
+      "bytes": 23152,
+      "sha256": "c84844f3fe4ca0251a0408b8a9e0eccb1ee6ea02c3d547cc805de7884267c749"
+    },
+    "yolop/lib/core/general.py": {
+      "bytes": 19739,
+      "sha256": "fa5fd86fc254dbc66bc2f776bc5ebc2b1ec671cc787442069c1cd68c164bbd17"
+    },
+    "yolop/lib/core/loss.py": {
+      "bytes": 9126,
+      "sha256": "c2ccf04d2e6843830bddfb868c0f4c3150aba13553bf7bd66c2f513a48ad2301"
+    },
+    "yolop/lib/core/postprocess.py": {
+      "bytes": 8408,
+      "sha256": "d28f92ea57b963257e8aac357c906f284c96e7b9492fe1cbe8f202816c9d8636"
+    },
+    "yolop/lib/dataset/AutoDriveDataset.py": {
+      "bytes": 10054,
+      "sha256": "9f9f520fe36e7349a36780c351b486a4b6484502524575ae435ac250dbbec8fc"
+    },
+    "yolop/lib/dataset/DemoDataset.py": {
+      "bytes": 7047,
+      "sha256": "6bf5372b0c5b405b407938d78c8e1041d18572eba26b20b24ff4cc947cd6ad3f"
+    },
+    "yolop/lib/dataset/__init__.py": {
+      "bytes": 124,
+      "sha256": "22d52a71efd39cc13958b1e3a5757e2fd4eff48a958b8a5eaeb43eeba39eee87"
+    },
+    "yolop/lib/dataset/bdd.py": {
+      "bytes": 3022,
+      "sha256": "d4e6267a38d485ac32e166d9dba4276e92162e6091b64530dad95d4ba5b391f6"
+    },
+    "yolop/lib/dataset/convert.py": {
+      "bytes": 1266,
+      "sha256": "fa1c48f7a5bbe64ddb1c96f8c03466ef3a26d535b9e7e08bd073ed9eccdc3635"
+    },
+    "yolop/lib/dataset/hust.py": {
+      "bytes": 3106,
+      "sha256": "b5c397aa271a358e93a92bf2b8f21f07074dfd857b9255e1286625051260434c"
+    },
+    "yolop/lib/models/YOLOP.py": {
+      "bytes": 23081,
+      "sha256": "933f37e6dd90edbc40f442e99571a540a43761a98754133faa9cf1f7552e238e"
+    },
+    "yolop/lib/models/__init__.py": {
+      "bytes": 27,
+      "sha256": "066d7fe2a77b0063b0c1e2c82111ee88ff8dbb97fa401bbdf5d850c90c2eacf1"
+    },
+    "yolop/lib/models/common.py": {
+      "bytes": 10952,
+      "sha256": "fb12b5843557bedfba75c4c882e63a75e97ab73bb973893d570e058a0bcb9ad8"
+    },
+    "yolop/lib/models/common2.py": {
+      "bytes": 12572,
+      "sha256": "f786aa73b947fc2455fd47cee7bf3d78b2f182c1cd8443eeeae045106e5f4391"
+    },
+    "yolop/lib/models/light.py": {
+      "bytes": 19567,
+      "sha256": "e71dd49f9edf84dba7c3322a6077ad3cdd543f9cc50765c77179f8feb862c4f4"
+    },
+    "yolop/lib/utils/__init__.py": {
+      "bytes": 351,
+      "sha256": "8000edea448487aa8f9f1ae6167171b1f64c50c87cb6bafb6679f12faf960bdc"
+    },
+    "yolop/lib/utils/augmentations.py": {
+      "bytes": 10809,
+      "sha256": "76801528bf4530fcd5d38ff94b516c5d287de9d216744b8d2fcb60eef4090e91"
+    },
+    "yolop/lib/utils/autoanchor.py": {
+      "bytes": 5605,
+      "sha256": "4e6645798499da23ad8bb38e2fe20aa31f728e27fd3b5d05772e5af20e435263"
+    },
+    "yolop/lib/utils/plot.py": {
+      "bytes": 4687,
+      "sha256": "31c10d49e25a94a1121f22992b0db1c05f6632e6093697b0e8e82378c51ef936"
+    },
+    "yolop/lib/utils/split_dataset.py": {
+      "bytes": 996,
+      "sha256": "9d5c514da0651544c4739e068702ba594910812f8a34109ecc02c6220e7805a9"
+    },
+    "yolop/lib/utils/utils.py": {
+      "bytes": 5856,
+      "sha256": "7623fd24ba5ca2c95c664d382c5f2ec706d7f37daf42c412accf7cb5b4f47b55"
+    },
+    "yolop/tools/demo.py": {
+      "bytes": 6975,
+      "sha256": "3a5a2faad6799589793b05fe59a7ecc9406f203af7bedc78cfc5ee1f5ba4971a"
+    },
+    "yolop/weights/End-to-end.pth": {
+      "bytes": 95756827,
+      "sha256": "620e7495328cfc8e04807c14cbb8f8df9916953359d190cbf494b2d049f03b0c"
+    }
+  },
+  "snapshot": "8d8f68df318c71f01d6f813c024df646c7d1978f"
+}

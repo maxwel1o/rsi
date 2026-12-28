@@ -1,0 +1,3 @@
+# Preserve exact bytes for the runtime and bundled verifier checks.
+* -text
+*.zip binary

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "loops": {
+    "1": "可运行性",
+    "2": "精度一致性",
+    "3": "完整性与回归"
+  },
+  "skills": {
+    "model-analysis": "模型分析",
+    "env-prepare": "环境准备",
+    "data-adapt": "数据适配",
+    "model-adapt": "模型适配",
+    "operator-adapt": "算子适配",
+    "inference-run": "推理执行",
+    "precision": "精度定位",
+    "acceptance": "判据与验收"
+  },
+  "steps": [
+    {
+      "id": "01",
+      "label": "基线盘点",
+      "loop": 1,
+      "skill": "model-analysis",
+      "input": "原始资产与任务范围",
+      "output": "基线指纹和样本清单"
+    },
+    {
+      "id": "02",
+      "label": "适配评估",
+      "loop": 1,
+      "skill": "model-analysis",
+      "input": "原始推理入口与参考实现",
+      "output": "比较字段、布局与判据来源"
+    },
+    {
+      "id": "R",
+      "label": "判据评审",
+      "loop": 3,
+      "skill": "acceptance",
+      "input": "业务要求与参考计划",
+      "output": "冻结输入范围、输出及容差"
+    },
+    {
+      "id": "03",
+      "label": "环境验证",
+      "loop": 1,
+      "skill": "env-prepare",
+      "input": "解释器、框架及目标设备",
+      "output": "实算探针与环境记录"
+    },
+    {
+      "id": "04",
+      "label": "输入适配",
+      "loop": 1,
+      "skill": "data-adapt",
+      "input": "候选预处理与原始样本",
+      "output": "逐样本输入归档"
+    },
+    {
+      "id": "05.ref",
+      "label": "独立参考",
+      "loop": 2,
+      "skill": "inference-run",
+      "input": "原始实现、权重、原始样本",
+      "output": "CPU 输出及输入一致性检查"
+    },
+    {
+      "id": "05",
+      "label": "适配自测",
+      "loop": 2,
+      "skill": "model-adapt",
+      "input": "候选与参考归档",
+      "output": "数值和功能自测、候选指纹"
+    },
+    {
+      "id": "06",
+      "label": "正式推理",
+      "loop": 3,
+      "skill": "inference-run",
+      "input": "自测通过的候选",
+      "output": "正式输出、重复性与计时"
+    },
+    {
+      "id": "07",
+      "label": "独立验收",
+      "loop": 3,
+      "skill": "acceptance",
+      "input": "冻结判据、参考及正式输出",
+      "output": "逐项结果、任务质量与必要性能"
+    },
+    {
+      "id": "08",
+      "label": "回归复跑",
+      "loop": 3,
+      "skill": "acceptance",
+      "input": "原始样本、已验候选、正式归档",
+      "output": "重建输入，分别与正式结果和参考比对"
+    }
+  ],
+  "routes": [
+    {
+      "key": "environment",
+      "loop": 1,
+      "skill": "env-prepare",
+      "hint": "修复设备或依赖后重探，保留原设备约束。"
+    },
+    {
+      "key": "input",
+      "loop": 1,
+      "skill": "data-adapt",
+      "hint": "对照原始预处理逐样本核对输入值、布局和类型。"
+    },
+    {
+      "key": "operator",
+      "loop": 1,
+      "skill": "operator-adapt",
+      "hint": "提取算子最小用例，核对边界和等价实现。"
+    },
+    {
+      "key": "model",
+      "loop": 1,
+      "skill": "model-adapt",
+      "hint": "根据首个执行异常修正加载、跨设备张量或推理路径。"
+    },
+    {
+      "key": "precision",
+      "loop": 2,
+      "skill": "precision",
+      "hint": "从首个异常样本和字段回溯到首处分歧，复测全量输出。"
+    },
+    {
+      "key": "quality",
+      "loop": 2,
+      "skill": "precision",
+      "hint": "核对标签、类别映射和有效域。无法达到冻结指标时报告缺口。"
+    },
+    {
+      "key": "coverage",
+      "loop": 3,
+      "skill": "acceptance",
+      "hint": "对照下游消费清单，恢复缺失输出、类型或形状。"
+    },
+    {
+      "key": "regression",
+      "loop": 3,
+      "skill": "inference-run",
+      "hint": "排查跨次运行、状态重置、随机数和新进程导入。"
+    },
+    {
+      "key": "contract",
+      "loop": 3,
+      "skill": "acceptance",
+      "hint": "核对任务或原始参考。更改原件和判据需新建任务。"
+    },
+    {
+      "key": "measurement",
+      "loop": 3,
+      "skill": "acceptance",
+      "hint": "报告约定的时延门槛与实测差距。停止自动尝试。"
+    }
+  ],
+  "default_max_generations": 12
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "basis": "COCO_V1 SSD.forward eval; compare native ordering and all four consumer fields. CPU FP32.",
+  "samples": [
+    "0ace96c3-48481887.jpg",
+    "3c0e7240-96e390d2.jpg",
+    "7dd9ef45-f197db95.jpg",
+    "8e1c1ab0-a8b92173.jpg",
+    "9aa94005-ff1d4c9a.jpg",
+    "adb4871d-4d063244.jpg"
+  ],
+  "quality": "unmeasured",
+  "outputs": {
+    "boxes": {
+      "kind": "continuous",
+      "layout": "D,XYXY",
+      "dtype": "float32",
+      "atol": 0.0,
+      "rtol": 0.0,
+      "max_errors": 0
+    },
+    "scores": {
+      "kind": "continuous",
+      "layout": "D",
+      "dtype": "float32",
+      "atol": 0.0,
+      "rtol": 0.0,
+      "max_errors": 0
+    },
+    "labels": {
+      "kind": "discrete",
+      "layout": "D",
+      "dtype": "int64",
+      "max_errors": 0
+    },
+    "count": {
+      "kind": "discrete",
+      "layout": "1",
+      "dtype": "int64",
+      "max_errors": 0
+    }
+  }
+}
