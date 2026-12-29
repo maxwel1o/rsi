@@ -14,7 +14,8 @@
 |---|---|
 | 结果是否可替换旧版、归哪一步、冲突怎么办、谁需要知道 | [工作表与智驾模型适配示例](references/review.md) |
 | 双方都犯错、合法差异被拒绝、回执丢失 | [模型输出与文件对账](references/examples.md) |
-| 某一步需要不断尝试 | [多轮探索](references/rsi.md) |
+| 探索式 RSI 或混合型 SOP 如何分工、复测和调整方向 | [岗位、内外环与反馈](references/rsi.md) |
+| 怎么区分合成演练、独立执行与实际交付 | [验证证据表](references/review.md#验证证据表) |
 | 如何判断精度、收益与目标是否达成 | [比较与验收](references/evaluation.md) |
 
 ## 平台接入与演练（选读）

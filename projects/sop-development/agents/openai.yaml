@@ -1,4 +1,4 @@
 interface:
   display_name: "SOP 开发与经验复用"
-  short_description: "把专家做法写成可执行的步骤，检查交接、结果冲突、验收和返修路径"
-  default_prompt: "使用 $sop-development 从成功与返工实例中提取关键判断，写清每一步的输入、动作、输出、验收和失败去向，并用接收方的实际需要检查交接。"
+  short_description: "设计与审查 SOP、探索式 RSI 和混合流程，明确交接、验收与返修"
+  default_prompt: "使用 $sop-development 判断哪些步骤需要试验，从实例中提取关键判断，写清每一步的输入、动作、输出、验收和失败去向，并用接收方的实际需要检查交接。"
