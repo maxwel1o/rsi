@@ -1,0 +1,41 @@
+{
+  "run": "example-01",
+  "workflow": "v1",
+  "initial_config": {
+    "fast": false,
+    "cache": false,
+    "fusion": false,
+    "batch": 1,
+    "prefetch": false,
+    "overlap": false
+  },
+  "events": [
+    ["request", "A", "实验岗", "减少计算等待"],
+    ["ready", "A", "lease-a"],
+    ["trial", "A", "c1", "快速路径能缩短计算", "fast", true, "定位首处数值偏差"],
+    ["trial", "A", "c2", "缓存可减少重复访问", "cache", true, "噪声内，先留作待复测"],
+    ["request", "B", "实验岗", "排查高并发排队"],
+    ["ready", "B", "lease-b"],
+    ["trial", "A", "c3", "合并计算减少等待", "fusion", true, "并发 4 仍差 1 ms，转查排队"],
+    ["trial", "B", "c4", "增加批量能减少排队", "batch", 2, "父版本已变，先重建对照"],
+    ["drain", "A", "c2 的缓存方向待补测，交协调员"],
+    ["release", "A", "lease-a", true, true],
+    ["trial", "B", "c5", "预取可能缩短高并发等待", "prefetch", true, "并发 4 退化，停用预取"],
+    ["trial", "B", "c6", "重叠执行能降低等待", "overlap", true, "申请独立复验，不能宣布交付"],
+    ["drain", "B", "将 c6 和各档证据交复核岗"],
+    ["release", "B", "lease-b", true, true]
+  ],
+  "proposal": {
+    "id": "avoid-stale",
+    "candidate": "v2",
+    "reviewer": "独立复核岗",
+    "cases": [
+      ["原任务", "base", "c3", "c3", false],
+      ["原任务", "base", "base", "c3", false],
+      ["原任务", "c3", "c3", "c3", true],
+      ["迁移任务", "p0", "p0", "p0", true],
+      ["迁移任务", "p0", "p1", "p1", false],
+      ["迁移任务", "p1", "p1", "p1", true]
+    ]
+  }
+}

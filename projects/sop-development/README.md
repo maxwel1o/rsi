@@ -33,3 +33,21 @@ python -B -X utf8 -m unittest discover -s tests -v
 | c4 | 依据旧父版本提交，过期 | c3 | 基于 c3 重测 |
 | c5 | 并发 4 退化，拒绝 | c3 | 保留负例，确认现场已恢复 |
 | c6 | 三档达到目标，接受 | c6 | 进入独立复验 |
+
+## 全链路演练
+
+在本目录运行下面的命令，输出到新的工作目录。仅使用 Python 标准库。
+
+```bash
+python -B -X utf8 scripts/lab.py --out ../sop-lab
+```
+
+[控制与恢复](references/control.md) 说明角色如何上线和回收、自动回滚如何验真、工作流规则如何升级和退回。[轨迹与反馈约定](references/trace.md) 给出事件输入和输出含义。演练包含两个同岗实例、六次试验、一次跨场景规则对照。预期最终只打开 fusion 和 overlap，保留 c6，等待独立复验。提前检查父版本的规则在六个合成用例中减少两次排队，仍待评审。
+
+查看输出中的 trace.json、snapshot.json 和 flow.json。若同级目录有可选的 flow-report，可继续生成交互式 HTML 和 SVG。
+
+```bash
+python -B -X utf8 ../flow-report/scripts/render.py ../sop-lab/flow.json --out ../sop-lab
+```
+
+演练只修改内存中的配置副本。角色回执、检查结果、后续建议都是输入数据。连接真实环境仍需接入宿主、测量工具和授权的恢复操作。不要将生成的文件当成真实设备的验收证明。
