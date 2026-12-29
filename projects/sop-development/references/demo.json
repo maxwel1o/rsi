@@ -1,0 +1,140 @@
+{
+  "policy": {
+    "initial": "base",
+    "reference": "ref-v1",
+    "protocol": "paired-v1",
+    "metric": "TPOT",
+    "unit": "ms",
+    "direction": "min",
+    "targets": {
+      "1": 8,
+      "2": 8,
+      "4": 8
+    },
+    "noise_pct": 1,
+    "min_gain_pct": 2,
+    "min_pairs": 3,
+    "required": [
+      "path_hit",
+      "numeric",
+      "task",
+      "guardrails"
+    ]
+  },
+  "trials": [
+    {
+      "id": "c1",
+      "parent": "base",
+      "reference": "ref-v1",
+      "protocol": "paired-v1",
+      "evidence": "synthetic:example-1",
+      "checks": {
+        "path_hit": "pass",
+        "numeric": "fail",
+        "task": "pass",
+        "guardrails": "pass",
+        "exact": "unverified"
+      },
+      "pairs": {
+        "1": [[10,8.01],[10,8],[10,7.99]],
+        "2": [[10,8.01],[10,8],[10,7.99]],
+        "4": [[11,8.01],[11,8],[11,7.99]]
+      }
+    },
+    {
+      "id": "c2",
+      "parent": "base",
+      "reference": "ref-v1",
+      "protocol": "paired-v1",
+      "evidence": "synthetic:example-2",
+      "checks": {
+        "path_hit": "pass",
+        "numeric": "pass",
+        "task": "pass",
+        "guardrails": "pass",
+        "exact": "unverified"
+      },
+      "pairs": {
+        "1": [[10,9.99],[10,9.98],[10,9.97]],
+        "2": [[10,9.99],[10,9.98],[10,9.97]],
+        "4": [[11,10.99],[11,10.98],[11,10.97]]
+      }
+    },
+    {
+      "id": "c3",
+      "parent": "base",
+      "reference": "ref-v1",
+      "protocol": "paired-v1",
+      "evidence": "synthetic:example-3",
+      "checks": {
+        "path_hit": "pass",
+        "numeric": "pass",
+        "task": "pass",
+        "guardrails": "pass",
+        "exact": "unverified"
+      },
+      "pairs": {
+        "1": [[10,8.01],[10,8],[10,7.99]],
+        "2": [[10,8.01],[10,8],[10,7.99]],
+        "4": [[11,9.01],[11,9],[11,8.99]]
+      }
+    },
+    {
+      "id": "c4",
+      "parent": "base",
+      "reference": "ref-v1",
+      "protocol": "paired-v1",
+      "evidence": "synthetic:example-4",
+      "checks": {
+        "path_hit": "pass",
+        "numeric": "pass",
+        "task": "pass",
+        "guardrails": "pass",
+        "exact": "unverified"
+      },
+      "pairs": {
+        "1": [[10,7.01],[10,7],[10,6.99]],
+        "2": [[10,7.01],[10,7],[10,6.99]],
+        "4": [[11,7.01],[11,7],[11,6.99]]
+      }
+    },
+    {
+      "id": "c5",
+      "parent": "c3",
+      "reference": "ref-v1",
+      "protocol": "paired-v1",
+      "evidence": "synthetic:example-5",
+      "checks": {
+        "path_hit": "pass",
+        "numeric": "pass",
+        "task": "pass",
+        "guardrails": "pass",
+        "exact": "unverified"
+      },
+      "pairs": {
+        "1": [[8,7.01],[8,7],[8,6.99]],
+        "2": [[8,7.01],[8,7],[8,6.99]],
+        "4": [[9,9.51],[9,9.5],[9,9.49]]
+      }
+    },
+    {
+      "id": "c6",
+      "parent": "c3",
+      "reference": "ref-v1",
+      "protocol": "paired-v1",
+      "evidence": "synthetic:example-6",
+      "checks": {
+        "path_hit": "pass",
+        "numeric": "pass",
+        "task": "pass",
+        "guardrails": "pass",
+        "exact": "unverified"
+      },
+      "pairs": {
+        "1": [[8,7.41],[8,7.4],[8,7.39]],
+        "2": [[8,7.61],[8,7.6],[8,7.59]],
+        "4": [[9,7.91],[9,7.9],[9,7.89]]
+      }
+    }
+  ]
+}
