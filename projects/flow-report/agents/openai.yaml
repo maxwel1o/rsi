@@ -1,0 +1,4 @@
+interface:
+  display_name: "大流程图与技术报告"
+  short_description: "每套系统一张完整大流程图，附可点击的岗位、证据与技术对照"
+  default_prompt: "请用 $flow-report 把这些材料整理成大流程图和离线 HTML 报告，主图精简，细节按需展开。"

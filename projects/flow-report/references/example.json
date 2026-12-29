@@ -1,0 +1,94 @@
+{
+  "title": "工程交付流程 · 演示",
+  "charts": [
+    {
+      "name": "版本发布",
+      "subtitle": "并行检查，灰度上线，异常自动回退",
+      "lanes": [
+        ["发布准备","构建",206],
+        ["并行检查","三类岗位",430],
+        ["上线评估","灰度验证",635],
+        ["结果处置","放行或回退",830]
+      ],
+      "nodes": [
+        {"id":"task","lane":1,"x":270,"title":"发布申请","sub":"变更清单","kind":"terminal"},
+        {"id":"build","lane":1,"x":545,"title":"构建候选","sub":"固定版本"},
+        {"id":"assign","lane":1,"x":820,"title":"分发检查任务","sub":"同一构建产物","kind":"focus"},
+        {"id":"policy","lane":1,"x":1095,"title":"验收标准","sub":"功能 · 兼容 · 时延"},
+        {"id":"base","lane":1,"x":1370,"title":"线上基线","sub":"只读对照"},
+        {"id":"unit","lane":2,"x":360,"title":"测试工程师","sub":["关键功能","回归用例"],"kind":"worker","w":310,"detail":{"输入":"构建产物与关键用例。","操作":"在隔离环境复现主路径及异常分支。","交付":"逐项结果与最小失败样例。","依据":"示例规程 A2，非真实项目记录。"}},
+        {"id":"api","lane":2,"x":820,"title":"接口维护者","sub":["契约比对","旧客户端重放"],"kind":"worker","w":310,"detail":{"输入":"旧版接口契约与脱敏样例。","操作":"比较字段和返回语义，确认旧客户端仍可使用。","交付":"不兼容字段及复现条件。"}},
+        {"id":"perf","lane":2,"x":1280,"title":"性能工程师","sub":["固定负载","对照延迟与错误率"],"kind":"worker","w":310,"detail":{"输入":"同一批请求和基准版本。","操作":"交替运行两个版本，比较尾延迟和错误率。","交付":"负载、样本量、结果与测量限制。"}},
+        {"id":"review","lane":3,"x":270,"title":"核对三份报告","sub":"记录证据缺口"},
+        {"id":"ok","lane":3,"x":545,"title":"全部通过？","kind":"decision"},
+        {"id":"pilot","lane":3,"x":820,"title":"灰度部署","sub":"小流量验证","kind":"focus"},
+        {"id":"live","lane":3,"x":1095,"title":"指标稳定？","kind":"decision"},
+        {"id":"win","lane":3,"x":1370,"title":"全量发布","sub":"留存版本记录","kind":"pass"},
+        {"id":"fix","lane":4,"x":545,"title":"修复失败项","sub":"生成新构建","kind":"reject"},
+        {"id":"back","lane":4,"x":1095,"title":"回滚灰度","sub":"恢复旧版本","kind":"reject"},
+        {"id":"end","lane":4,"x":1370,"title":"发布完成","sub":"归档证据","kind":"terminal"}
+      ],
+      "edges": [
+        ["task","build"],
+        ["build","assign"],
+        ["base","policy"],
+        ["policy","assign"],
+        {"from":"assign","to":["unit","api","perf"],"bus":222},
+        {"from":["unit","api","perf"],"to":"review"},
+        ["review","ok"],
+        {"from":"ok","to":"pilot","label":"是","style":"yes"},
+        {"from":"ok","to":"fix","label":"否","style":"no"},
+        ["pilot","live"],
+        {"from":"live","to":"win","label":"是","style":"yes"},
+        {"from":"live","to":"back","label":"否","style":"no"},
+        ["win","end"],
+        ["back","fix"],
+        {"from":"fix","to":"build","label":"下一轮","style":"retry","ports":"lb","via":[[147,732.5],[147,193],[545,193]],"at":[303,732.5]}
+      ]
+    },
+    {
+      "name": "缺陷处理",
+      "subtitle": "定位故障后复测，失败退回修复",
+      "lanes": [
+        ["登记","受理",218],
+        ["处理","执行",436],
+        ["交付","验收",604]
+      ],
+      "nodes": [
+        {"id":"start","lane":1,"x":270,"title":"缺陷单","sub":"复现条件","kind":"terminal"},
+        {"id":"triage","lane":1,"x":545,"title":"受理与归类","sub":"影响范围"},
+        {"id":"tester","lane":1,"x":820,"title":"验证人员","sub":"复现原始问题","kind":"role","detail":{"输入":"环境版本与故障步骤。","交付":"最小复现样例和失败日志。"}},
+        {"id":"engineer","lane":1,"x":1095,"title":"维护人员","sub":"定位根因","kind":"role","detail":{"输入":"触发条件和日志。","交付":"变更边界与拟修复方案。"}},
+        {"id":"plan","lane":1,"x":1370,"title":"确认修复范围","sub":"关联回归项","kind":"focus"},
+        {"id":"change","lane":2,"x":1370,"title":"修改并构建","sub":"记录代码差异"},
+        {"id":"run","lane":2,"x":1095,"title":"重放故障","sub":"原始输入"},
+        {"id":"check","lane":2,"x":820,"title":"复测通过？","kind":"decision"},
+        {"id":"record","lane":2,"x":545,"title":"记录验证证据","sub":"保留结果","kind":"pass"},
+        {"id":"close","lane":2,"x":270,"title":"归档修复","sub":"补充回归项"},
+        {"id":"deliver","lane":3,"x":270,"title":"交付修复版本","sub":"附验证记录","kind":"terminal"},
+        {"id":"failed","lane":3,"x":820,"title":"复测失败","sub":"保留失败样例","kind":"reject"},
+        {"id":"rework","lane":3,"x":1370,"title":"重新定位","sub":"修订假设"}
+      ],
+      "edges": [
+        ["start","triage"],
+        ["triage","tester"],
+        ["tester","engineer"],
+        ["engineer","plan"],
+        ["plan","change"],
+        ["change","run"],
+        ["run","check"],
+        {"from":"check","to":"record","label":"是","style":"yes"},
+        ["record","close"],
+        ["close","deliver"],
+        {"from":"check","to":"failed","label":"否","style":"no"},
+        ["failed","rework"],
+        {"from":"rework","to":"change","label":"重试","style":"retry","ports":"tb","at":[1410,422]}
+      ]
+    }
+  ],
+  "sections": [
+    {"title":"结论与范围","text":"示例规程展示两条不同的验证路径。版本发布需要三份并行检查结果，缺陷修复必须先复现原始故障。全部内容为方法演示，没有引用线上数据。"},
+    {"title":"按阶段对照","columns":["阶段","版本发布","缺陷处理"],"rows":[["入口","版本与验收条件","复现步骤与影响范围"],["谁来执行","测试、接口、性能并行","验证人员与维护人员依次交接"],["失败后","阻止上线或回滚灰度，重建候选","保留失败样例，退回修复"],["交付","发布记录与核查报告","修复版本与回归用例"]]},
+    {"title":"证据与限制","text":"示例 A2 对应三个并行岗位。演示没有规定具体门槛或重试次数。正式报告应使用项目给出的验收条件，并注明来源版本。"}
+  ]
+}

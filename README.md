@@ -7,6 +7,7 @@
 | 项目 | 适用场景 | Agent 入口 | 流程与验收 |
 | --- | --- | --- | --- |
 | [智驾模型推理适配](projects/driving-inference-rsi/README.md) | 将推理模型迁移至 CPU 或昇腾 NPU，定位运行和精度问题，复跑验证交付结果 | [主控 Skill](projects/driving-inference-rsi/SKILL.md) | [工作流](projects/driving-inference-rsi/sop/workflow.json) · [执行手册](projects/driving-inference-rsi/references/standalone.md) |
+| [大流程图与技术报告](projects/flow-report/README.md) | 每套系统一张大流程图，点击查看岗位、证据和技术对照，支持离线报告 | [flow-report](projects/flow-report/SKILL.md) | [示例图](projects/flow-report/assets/parallel.svg) · [输入格式](projects/flow-report/references/format.md) |
 
 ## 使用一个项目
 
