@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [智驾模型推理适配](projects/driving-inference-rsi/README.md) | 将推理模型迁移至 CPU 或昇腾 NPU，定位运行和精度问题，复跑验证交付结果 | [主控 Skill](projects/driving-inference-rsi/SKILL.md) | [工作流](projects/driving-inference-rsi/sop/workflow.json) · [执行手册](projects/driving-inference-rsi/references/standalone.md) |
 | [大流程图与技术报告](projects/flow-report/README.md) | 每套系统一张大流程图，点击查看岗位、证据和技术对照，支持离线报告 | [flow-report](projects/flow-report/SKILL.md) | [示例图](projects/flow-report/assets/parallel.svg) · [输入格式](projects/flow-report/references/format.md) |
-| [SOP 开发与经验复用](projects/sop-development/README.md) | 设计与审查固定流程、探索式 RSI 和混合任务，验证交接、试验裁决和恢复 | [sop-development](projects/sop-development/SKILL.md) | [岗位与循环](projects/sop-development/references/rsi.md) · [实验判定](projects/sop-development/references/evaluation.md) |
+| [SOP 开发与经验复用](projects/sop-development/README.md) | 从专家实践提炼可交接的步骤，核对验收、冲突与返修，按需加入试验 | [sop-development](projects/sop-development/SKILL.md) | [一页工作表](projects/sop-development/references/review.md) · [实验判定](projects/sop-development/references/evaluation.md) |
 
 ## 使用一个项目
 
