@@ -1,0 +1,20 @@
+{
+  "name": "rsi",
+  "interface": {
+    "displayName": "RSI 开发工具"
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": {
+        "source": "local",
+        "path": "./dev-tools/pstack"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

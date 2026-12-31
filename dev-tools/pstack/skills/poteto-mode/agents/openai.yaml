@@ -1,0 +1,5 @@
+policy:
+  allow_implicit_invocation: false
+interface:
+  display_name: "Poteto mode"
+  short_description: "Route a task through PStack and verify the result"
