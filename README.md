@@ -14,7 +14,7 @@
 
 | 要做什么 | 辅助工具 | 从哪里开始 |
 | --- | --- | --- |
-| 在 Codex 中改写需求、评审方案、验证技能效果 | [PStack for Codex](dev-tools/pstack/) | [安装与示例](dev-tools/pstack/README.md#安装) · [中文速查表](dev-tools/pstack/docs/zh-CN/README.md) · [离线版下载](https://raw.githubusercontent.com/maxwel1o/rsi/main/dev-tools/pstack/docs/zh-CN/index.html) |
+| 在 Codex 中改写需求、评审方案、验证技能效果 | [PStack for Codex](dev-tools/pstack/) | [中文使用指南](dev-tools/pstack/README.md) · [RSI 实战](dev-tools/pstack/README.md#rsi-实战) · [技能速查](dev-tools/pstack/docs/zh-CN/README.md) · [离线版下载](https://raw.githubusercontent.com/maxwel1o/rsi/main/dev-tools/pstack/docs/zh-CN/index.html) |
 | 从专家实践提炼步骤，检查交接、验收和返修 | [SOP 开发与经验复用](dev-tools/sop-development/) | [Skill](dev-tools/sop-development/SKILL.md) · [一页工作表](dev-tools/sop-development/references/review.md) |
 | 用交互式大图和离线报告展示流程、证据与对照 | [流程图与技术报告](dev-tools/flow-report/) | [Skill](dev-tools/flow-report/SKILL.md) · [示例图](dev-tools/flow-report/assets/parallel.svg) · [输入格式](dev-tools/flow-report/references/format.md) |
 

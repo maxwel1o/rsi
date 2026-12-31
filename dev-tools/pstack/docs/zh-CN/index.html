@@ -22,6 +22,15 @@ details+details{border-top:1px solid #e5ebeb}summary{list-style:none}summary::-w
 @media(max-width:850px){main,.wrap{padding-left:18px;padding-right:18px}.tools{gap:10px}.search{min-width:100%;max-width:none}.entry summary{grid-template-columns:1fr 26px;gap:5px 12px;padding:14px 16px}.summary{grid-column:1/2}.toggle{grid-column:2;grid-row:1/3}.prompt{margin:0 14px 14px}.cmd{word-break:break-word}.tools{padding-top:10px;padding-bottom:10px}}
 @media(max-width:550px){header{padding:18px 0 22px}.top{gap:6px}.tabs{width:100%;gap:2px;justify-content:space-between}.tabs button{font-size:13px;padding:5px 6px}.tabs span{font-size:11px;margin-left:3px}.top a,.search kbd{display:none}header p,#help{font-size:13px}.heading{margin-top:16px}#groups{gap:5px}.heading h2{font-size:17px}.promptbar{font-size:12px}.notes{padding:12px 14px}h3{padding:10px 15px}#notice{font-size:13px}}
 @media print{body,header{color:#111;background:white;font-size:11pt}.dock,#groups,.promptbar,.toggle,footer,.top a,.heading span,.notes,header p,#help{display:none}section{break-inside:auto}.entry{break-inside:avoid}.entry summary{padding:7px 10px;grid-template-columns:35% 1fr}.entry:not([open]) .prompt{display:none}h3{break-after:avoid}.brand,header code{color:#333}}
+.lessons{background:#fff;border:1px solid #beddd5;border-radius:10px;margin:0 0 20px;overflow:hidden}
+.lessons summary{position:relative;padding:11px 44px 11px 19px;font-weight:600;color:var(--teal);font-size:14px}
+.lessons summary:hover,.lessons details[open] summary{background:var(--mint)}
+.lessons summary:after{content:"+";position:absolute;right:20px;top:10px;font:20px Arial}
+.lessons details[open] summary:after{content:"−"}
+.lessons p{font-size:14px;margin:13px 20px;color:var(--gray)}
+.lessons b{color:var(--navy)}
+.dock:has(input:not(:placeholder-shown)) + main .lessons,.dock:has([data-tab="0"][aria-pressed="false"]) + main .lessons{display:none}
+@media print{.lessons{display:none}}
 </style></head>
 <body id="top"><header><div class="wrap"><div class="top"><div class="brand"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#86e4c4" stroke-linejoin="round" stroke-width="2"><path d="m2 9 14-7 14 7-14 7z" fill="#86e4c4"/><path d="m2 16 14 7 14-7M2 23l14 7 14-7"/></svg>CODEX 适配版 <b>v0.15.51</b></div><a href="#version" id="verlink">版本与安装 ↘</a></div>
 <h1>PStack 中文速查表</h1><p>在 Codex 聊天框输入 <code>$pstack:poteto-mode</code>，写清目标、范围和怎么验收。点击条目看示例，复制后按你的项目调整。</p></div></header>
@@ -29,6 +38,46 @@ details+details{border-top:1px solid #e5ebeb}summary{list-style:none}summary::-w
 <label class="search"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 6 6"/></svg><input id="q" type="search" aria-label="搜索名称或任务" placeholder="搜中文场景或英文名，如 复盘、arena"><kbd>/</kbd></label></div></div>
 <main><div class="heading"><h2 id="mode">按任务找用法</h2><span id="count" role="status">显示 82 项</span></div>
 <p id="help">功能技能可直接点名。工作流由 poteto-mode 选择。原则说明做决定时该考虑什么。示例只会复制到剪贴板，不会执行。</p>
+<div class="lessons" aria-label="上手练习">
+<details name="lesson">
+<summary>第一次用 PStack，试试解释为什么 c4 耗时更低却没被采纳</summary>
+<p>在 Codex 中打开 RSI 仓库。这个例子用的是仓库自带的合成输入，回放只需要 Python 3.9 或更高版本。</p>
+<div class="prompt"><code>$pstack:poteto-mode
+在 dev-tools/sop-development/ 里，用 scripts/replay.py 回放 references/demo.json。
+c4 的耗时比 c3 低，为什么这一轮仍保留 c3？下一轮应该怎么做？
+只读，不改文件。请给出输入字段、触发判断的代码，以及回放输出中能核对的值。</code><div class="promptbar"><a href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/README.md#第一次使用" target="_blank" rel="noopener noreferrer">查看完整教程 ↗</a><button class="copy">复制提示词</button></div></div>
+<p><b>先看证据。</b> 第三轮已保留 c3，第四轮仍以 base 为父版本。脚本在计算收益前就返回 STALE，第四轮的 retained 仍为 c3。下一步是基于 c3 重新测量。</p>
+<p>同一会话可以直接追问。</p>
+<div class="prompt"><code>如果只把 c4 的 parent 从 base 改成 c3，程序会怎么判？这能证明 c4 在 c3 的基础上有收益吗？只在内存里试，保留原始样例。</code><div class="promptbar"><a href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/README.md#第一次使用" target="_blank" rel="noopener noreferrer">查看完整教程 ↗</a><button class="copy">复制提示词</button></div></div>
+<p><b>核对结果。</b> 只改标签会让 c4 被判为 ACCEPT，接下来的 c5、c6 也因此过期。旧数据仍然来自与 base 的比较，不能证明基于 c3 的实际收益。</p>
+</details>
+<details name="lesson">
+<summary>分头检查、比较方案、查找缺陷，分别用哪个技能？</summary>
+<p>以核对测量结果与父版本是否匹配为例，按需要的交付物选一个入口。</p>
+<p><b>一份覆盖清单</b></p>
+<div class="prompt"><code>$pstack:swarm 分头检查 dev-tools/sop-development 的输入样例、回放代码和测试。汇总哪些字段有来源证据，哪些缺少核对。只读。</code><div class="promptbar"><a href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/README.md#相近技能怎么选" target="_blank" rel="noopener noreferrer">查看完整教程 ↗</a><button class="copy">复制提示词</button></div></div>
+<p><b>一套综合方案</b></p>
+<div class="prompt"><code>$pstack:arena 针对 dev-tools/sop-development，独立设计两种将测量记录绑定到父版本的办法。按误判风险、接入成本和可复跑性比较，合成一份建议。先不改仓库。</code><div class="promptbar"><a href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/README.md#相近技能怎么选" target="_blank" rel="noopener noreferrer">查看完整教程 ↗</a><button class="copy">复制提示词</button></div></div>
+<p><b>一份可复现的问题清单</b></p>
+<div class="prompt"><code>$pstack:interrogate 审查 dev-tools/sop-development/scripts/replay.py。尝试让旧数据冒充新结果。只报告能复现且违反现有约定的问题，不修复。</code><div class="promptbar"><a href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/README.md#相近技能怎么选" target="_blank" rel="noopener noreferrer">查看完整教程 ↗</a><button class="copy">复制提示词</button></div></div>
+<p>swarm 也支持竞速。只要首个合格结果时，说清停止条件即可。想比较后综合各方案的优点，选 arena。需要拿出故障的复现证据，选 interrogate。</p>
+</details>
+<details name="lesson">
+<summary>RSI 实战，怎样用 Eval 判断一条 SOP 规则值不值得留？</summary>
+<p>练习材料已有公开答案。评估时换一批新任务，避免把记住答案当成能力提升。</p>
+<div class="prompt"><code>$pstack:poteto-mode 使用 Eval 工作流。
+我想知道，在 SOP 中写明“父版本过期时，先把改动应用到当前版本上再重测”，能否减少错误采纳。
+先给实验设计，不运行评估，不修改文件。
+
+A 组只看任务和输入，B 组读完整 SOP，C 组读仅删掉这条规则的同一份 SOP。
+三组使用相同模型、工具权限和任务，各自使用独立工作目录。
+准备新的样本，覆盖父版本过期、父版本有效、证据缺失和无需比较版本的任务。
+不要向执行者提供示例答案、组名或打分规则。
+事先约定误采纳、误拒绝、下一步建议和耗时的判定方式。
+说明要重复几次、怎样排查答案泄漏，以及什么结果才值得保留这条规则。</code><div class="promptbar"><a href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/README.md#rsi-实战" target="_blank" rel="noopener noreferrer">查看完整教程 ↗</a><button class="copy">复制提示词</button></div></div>
+<p>把 B 与 A 比较，看整份 SOP 的作用。把 B 与 C 比较，看单条规则的作用。若各组都能直接照抄脚本结论，就还无法区分这条规则的贡献。</p>
+</details>
+</div>
 <div id="groups" aria-label="按场景筛选"></div><div id="list"><section data-group="入口与提问" data-kind="1"><h3><span>01</span>入口与提问 · 技能</h3>
 <details class="entry" data-keywords="默认模式 任务 开发代码 编程" id="poteto-mode" open><summary><span class="cmd">$pstack:poteto-mode</span><span class="summary"><strong>开始一项任务</strong><span class="desc">说清目标、边界和验收证据。它根据任务选择工作流，同一任务可以直接追问。</span></span><span class="toggle" aria-hidden="true"></span></summary><div class="prompt"><code>$pstack:poteto-mode 只读分析 dev-tools/flow-report。说明 parallel.json 如何生成 report.html，列出对应的文件和函数。</code><div class="promptbar"><a target="_blank" rel="noopener noreferrer" href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/skills/poteto-mode/SKILL.md">查看适配版源码 ↗</a><button class="copy" aria-label="复制开始一项任务的提示词">复制提示词</button></div></div></details>
 <details class="entry" data-keywords="帮助 教程 入门 怎么用" id="poteto-help"><summary><span class="cmd">$pstack:poteto-help</span><span class="summary"><strong>不知道选哪个技能</strong><span class="desc">说明手头的问题，得到适合的入口、提示词和出处。它只帮你选用法。</span></span><span class="toggle" aria-hidden="true"></span></summary><div class="prompt"><code>$pstack:poteto-help 我想确认旧 JSON 还能不能生成正确的报告。应该选哪个技能？先给一个可复制的提问，不执行任务。</code><div class="promptbar"><a target="_blank" rel="noopener noreferrer" href="https://github.com/maxwel1o/rsi/blob/main/dev-tools/pstack/skills/poteto-help/SKILL.md">查看适配版源码 ↗</a><button class="copy" aria-label="复制不知道选哪个技能的提示词">复制提示词</button></div></div></details>

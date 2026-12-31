@@ -1,6 +1,13 @@
 # PStack 中文速查表
 
-适用于 [PStack for Codex 0.15.51](../../README.md)。先按[安装说明](../../README.md#安装)启用插件。也可[下载单文件 HTML](https://raw.githubusercontent.com/maxwel1o/rsi/main/dev-tools/pstack/docs/zh-CN/index.html)，保存后在浏览器中打开，按场景搜索并复制提示词。
+适用于 [PStack for Codex 0.15.51](../../README.md)。[安装插件](../../README.md#安装)后，按下面的场景找示例，也可以[下载单文件 HTML](https://raw.githubusercontent.com/maxwel1o/rsi/main/dev-tools/pstack/docs/zh-CN/index.html)，保存后在浏览器中打开，按关键词搜索并复制提示词。
+
+| 我现在想做什么 | 从这里开始 |
+| --- | --- |
+| 跑一次有标准答案的练习 | [为什么 c4 的耗时更低，却没被采纳](../../README.md#第一次使用) |
+| 决定让几个 Agent 怎么协作 | [用同一个问题比较 swarm、arena 和 interrogate](../../README.md#相近技能怎么选) |
+| 检验 SOP 改写是否有用 | [用 Eval 比较无 SOP、完整 SOP 和删掉一条规则的版本](../../README.md#用-eval-判断一条规则值不值得保留) |
+| 想看具体调用写法 | [跳到分类索引](#分类索引) |
 
 - **36 个功能技能**可以用 `$pstack:技能名` 直接调用，后面写任务。新任务重新点名。
 - **22 套工作流**在 `poteto-mode` 内。描述任务就能选择，也能在话里点名。工作流没有独立的技能命令。

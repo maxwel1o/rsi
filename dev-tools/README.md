@@ -2,7 +2,7 @@
 
 | 工具 | 适用场景 | 入口 |
 | --- | --- | --- |
-| [pstack](pstack/) | 在 Codex 中组织调查、开发、验证和复盘 | [安装与示例](pstack/README.md) · [中文速查表](pstack/docs/zh-CN/README.md) · [技能源码](pstack/skills/) |
+| [pstack](pstack/) | 在 Codex 中组织调查、开发、验证和复盘 | [中文使用指南](pstack/README.md) · [相近技能怎么选](pstack/README.md#相近技能怎么选) · [技能速查](pstack/docs/zh-CN/README.md) · [技能源码](pstack/skills/) |
 | [sop-development](sop-development/) | 梳理专家决策、返修条件和验收证据，复盘多轮试验 | [操作说明](sop-development/README.md) · [Skill](sop-development/SKILL.md) |
 | [flow-report](flow-report/) | 从流程 JSON 生成可交互的 HTML 报告与独立 SVG | [操作说明](flow-report/README.md) · [Skill](flow-report/SKILL.md) |
 
