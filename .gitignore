@@ -14,3 +14,6 @@ __pycache__/
 /outputs/
 /projects/*/jobs/
 /projects/*/outputs/
+/dev-tools/*/jobs/
+/dev-tools/*/outputs/
+/dev-tools/sop-lab/
